@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Jayarama AI Trading Agent - paper trading simulator">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Jayarama Trading Agent</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">J</div><div><strong>Jayarama AI</strong><small>Paper Trading Lab</small></div></div>
+  <span class="pill">SIMULATION ONLY</span>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">YOUR PRACTICE ACCOUNT</p><h1>Trade carefully.<br><span>Learn consistently.</span></h1><p class="muted">No broker connection. No real orders. Your ₹5,000 stays in your bank.</p></div>
+  </section>
+
+  <section class="stats">
+    <article class="stat primary"><small>Virtual wallet</small><strong id="wallet">₹5,000.00</strong><span>Starting paper capital</span></article>
+    <article class="stat"><small>Available cash</small><strong id="cash">₹5,000.00</strong><span id="openCount">0 open positions</span></article>
+    <article class="stat"><small>Net P&amp;L</small><strong id="netPnl">₹0.00</strong><span>Realised + unrealised</span></article>
+    <article class="stat"><small>Today's P&amp;L</small><strong id="todayPnl">₹0.00</strong><span id="riskStatus">Daily loss threshold: ₹50</span></article>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">PAPER ORDER</p><h2>Open a simulated trade</h2></div><span class="tag">No live execution</span></div>
+    <form id="tradeForm">
+      <div class="field"><label for="symbol">Symbol</label><input id="symbol" maxlength="20" placeholder="e.g. RELIANCE" required autocomplete="off"></div>
+      <div class="two">
+        <div class="field"><label for="side">Side</label><select id="side"><option value="BUY">BUY</option><option value="SELL">SELL (close owned paper position)</option></select></div>
+        <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="1" value="1" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="price">Simulated price (₹)</label><input id="price" type="number" min="0.05" step="0.05" placeholder="Enter observed price" required></div>
+        <div class="field"><label for="stop">Stop-loss (₹)</label><input id="stop" type="number" min="0.05" step="0.05" placeholder="Optional"></div>
+      </div>
+      <div class="field"><label for="target">Target (₹)</label><input id="target" type="number" min="0.05" step="0.05" placeholder="Optional"></div>
+      <p class="hint">Enter a price you have checked independently. This version does not fetch live quotes or recommend trades.</p>
+      <button class="btn" type="submit">Record paper order</button>
+    </form>
+    <div id="formMessage" class="message" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">POSITIONS</p><h2>Open paper positions</h2></div><button class="text-btn" id="refreshBtn" type="button">Refresh view</button></div>
+    <p class="hint">Update prices manually to see indicative unrealised P&amp;L. Paper positions only.</p>
+    <div id="positions" class="empty">No open positions yet.</div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">ACTIVITY</p><h2>Trade ledger</h2></div><button class="text-btn danger-text" id="resetBtn" type="button">Reset simulation</button></div>
+    <div id="ledger" class="empty">No trades recorded.</div>
+  </section>
+
+  <section class="panel guardrails">
+    <p class="eyebrow">SAFETY RULES</p><h2>Capital protection comes first</h2>
+    <ul>
+      <li>₹5,000 is virtual paper capital, not money deposited with a broker.</li>
+      <li>No Kite login, API key, order placement or access to existing holdings.</li>
+      <li>One open position at a time; no leverage or options in this prototype.</li>
+      <li>Daily paper loss warning at ₹50. It is not a guarantee of maximum loss.</li>
+      <li>Trading costs are not yet modelled; real results would be lower after charges and taxes.</li>
+    </ul>
+  </section>
+  <footer>For practice and education only. Not investment advice. Markets can result in losses.</footer>
+</main>
+<nav class="bottom-nav"><a href="#tradeForm">Trade</a><a href="#positions">Positions</a><a href="#ledger">History</a><a href="#safety">Safety</a></nav>
+<script src="app.js"></script>
+</body>
+</html>
